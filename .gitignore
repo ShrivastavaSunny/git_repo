@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+test-results/
+playwright-report/
+.vercel/
+.vercel
+.env*
+
+# Keep respondent-level research and the blind-model key out of the public repository
+/research/
+/data/golden_engine_key.json

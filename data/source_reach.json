@@ -1,0 +1,69 @@
+{
+  "count_after_dedupe": 856,
+  "source_types_with_evidence": 2,
+  "target_items": 1000,
+  "target_source_types": 5,
+  "honest_status": "TARGET_NOT_YET_REACHED",
+  "rows": [
+    {
+      "source": "apple",
+      "url_or_query": "https://itunes.apple.com/in/rss/customerreviews/id=1032480595/sortBy=mostRecent/json",
+      "date_collected": "2026-11-25",
+      "method": "Public iTunes RSS",
+      "permitted_basis": "Public official RSS endpoint",
+      "count_collected": "50",
+      "count_after_dedupe": "50",
+      "notes": "Most-recent public RSS export; date refreshed by ingestion run"
+    },
+    {
+      "source": "play",
+      "url_or_query": "com.urbanclap.urbanclap",
+      "date_collected": "2026-11-25",
+      "method": "Public google-play-scraper",
+      "permitted_basis": "Permitted public app listing",
+      "count_collected": "1000",
+      "count_after_dedupe": "806",
+      "notes": "Newest public reviews requested and exported; 194 duplicates or empty-normalized rows removed"
+    },
+    {
+      "source": "reddit",
+      "url_or_query": "Not collected",
+      "date_collected": "Not collected",
+      "method": "Official Reddit API or manually supplied public export",
+      "permitted_basis": "Not collected",
+      "count_collected": "0",
+      "count_after_dedupe": "0",
+      "notes": "No Reddit material collected; no logged-in pages accessed"
+    },
+    {
+      "source": "youtube",
+      "url_or_query": "Not collected",
+      "date_collected": "Not collected",
+      "method": "Official YouTube Data API comments endpoint",
+      "permitted_basis": "Not collected",
+      "count_collected": "0",
+      "count_after_dedupe": "0",
+      "notes": "No YouTube material collected; API credentials and permitted query required"
+    },
+    {
+      "source": "forum",
+      "url_or_query": "Not collected",
+      "date_collected": "Not collected",
+      "method": "Manually supplied public forum export",
+      "permitted_basis": "Not collected",
+      "count_collected": "0",
+      "count_after_dedupe": "0",
+      "notes": "No forum material supplied or collected"
+    },
+    {
+      "source": "transcript",
+      "url_or_query": "Not collected",
+      "date_collected": "Not collected",
+      "method": "Manually supplied public shareholder letter or earnings-call transcript",
+      "permitted_basis": "Not collected",
+      "count_collected": "0",
+      "count_after_dedupe": "0",
+      "notes": "No transcript material supplied or collected"
+    }
+  ]
+}

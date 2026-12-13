@@ -1,0 +1,17 @@
+{
+  "status": "WAITING_FOR_HUMAN_LABELS",
+  "item_count": 20,
+  "labelled_count": 0,
+  "theme_agreement": null,
+  "rebook_signal_agreement": null,
+  "theme_precision_recall": {},
+  "theme_confusion_matrix": {
+    "labels": [],
+    "matrix": {}
+  },
+  "baseline_regex_comparison": {
+    "status": "TODO_HUMAN",
+    "reason": "Run after engine and human labels are supplied"
+  },
+  "failures": []
+}

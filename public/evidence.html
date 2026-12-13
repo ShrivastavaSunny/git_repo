@@ -1,29 +1,168 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>AI Evidence Log</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Evidence Log</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;color:#172018;background:#f7f8f5}main{max-width:1000px;margin:auto;padding:32px}h1{font-size:34px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:white;border:1px solid #dce2d7;border-radius:12px;padding:18px}.stat b{font-size:28px}.card{background:white;border:1px solid #dce2d7;border-radius:12px;padding:16px;margin-top:12px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;border-bottom:1px solid #edf0ea;padding:8px;vertical-align:top}.note{background:#fff6df;border-left:4px solid #d0a84c;padding:14px;margin:12px 0}
+body{font-family:Arial,sans-serif;margin:0;color:#172018;background:#f7f8f5}main{max-width:1000px;margin:auto;padding:32px}
+h1{font-size:34px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:white;border:1px solid #dce2d7;border-radius:12px;padding:18px}.stat b{font-size:28px}
+.card{background:white;border:1px solid #dce2d7;border-radius:12px;padding:16px;margin-top:12px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;border-bottom:1px solid #edf0ea;padding:8px;vertical-align:top}
+.note{background:#fff6df;border-left:4px solid #d0a84c;padding:14px;margin:12px 0}.warning{color:#8b3028}
 </style></head><body><main>
-<p><b>AI EVIDENCE LOG</b> · Urban Company repeat-booking discovery</p><h1>Sources, volume, and quality checks</h1>
-<div class="grid"><div class="stat"><b id="volume">200</b><br>Public app-store reviews</div><div class="stat"><b>20</b><br>Hand-labelled golden items</div><div class="stat"><b>2</b><br>Public logged-out sources</div></div>
-<div class="card"><h2>Collection</h2>
-<table><tr><th>Source</th><th>Method</th><th>Volume</th><th>Bias treatment</th></tr>
-<tr><td>Apple App Store India</td><td>Public iTunes RSS, 1032480595, most recent</td><td>50</td><td>Negative-selection bias: review dataset over-represents strong experiences; compare against silent non-returners only with first-party research.</td></tr>
-<tr><td>Google Play Store India</td><td>Public google-play-scraper, com.urbanclap.urbanclap, newest</td><td>150</td><td>Negative-selection bias remains; ratings and review text are stored without account identity.</td></tr>
-<tr><td>Customer interviews</td><td>Recruitment and 30-minute interview protocol</td><td><b>Not yet completed</b></td><td>Requires 3 returners, 3 non-returners, 2+ categories and booking count per respondent.</td></tr></table></div>
-<div class="card"><h2>Golden set: engine agreement</h2><p id="summary">Loading…</p><table id="gold"><thead><tr><th>#</th><th>Text</th><th>Human label</th><th>Engine result</th><th>Outcome</th></tr></thead><tbody></tbody></table></div>
-<div class="card"><h2>Rejected or corrected AI outputs</h2>
-<div class="note"><b>1 · Price-only review, #1.</b> The title mentions a faulty purifier and no refund. The engine initially over-weighted price/refund because “pay” appeared; human label is control/trust. Correction: refund language should not imply a discount opportunity.</div>
-<div class="note"><b>2 · “Very good app” phrase, #7.</b> Generic praise was not evidence of a repeat trigger. Correction: suppress “other” as an opportunity and require a stated behavioral cue.</div>
-<div class="note"><b>3 · Recurring event, #15.</b> “Always UC do a great job” does not establish recall or timing. Correction: do not classify satisfaction as memory-gap evidence.</div></div>
-<div class="card"><h2>Required primary research package</h2><p><a href="./research/recruitment.md">Recruitment brief</a> · <a href="./research/interview-guide.md">Interview guide</a> · <a href="./research/mvp-test-log.md">MVP test log</a></p><p><b>Status:</b> no respondent identities or interview results are fabricated. These documents specify the data needed to close the remaining gap.</p></div>
-</main><script>
-Promise.all([fetch('./data/apple_reviews.json').then(r=>r.json()),fetch('./data/play_reviews.json').then(r=>r.json())]).then(([apple,play])=>{
-const rows=[...apple,...play];document.querySelector('#volume').textContent=rows.length;
-const labels=['Trust','Control','Trust','Trust','Professional trust','Trust','Control','Other','Price expectations','Other','Other','Other','Control','Other','Other','Other','Price expectations','Other','Need clarity','Professional trust'];
-const rules=[[/leak|ac|cool|clean|dust|pest|appointment|service/i,'Need clarity'],[/forgot|remember|remind|dont know|when/i,'Remembering'],[/trust|professional|technician|partner|quality|safe|damaged/i,'Trust'],[/time|late|delay|slot|cancel|reschedule|date/i,'Control'],[/price|cost|expensive|cheap|discount|coupon|pay/i,'Price expectations']];
-function engine(text){let h=[];rules.forEach(r=>{if(r[0].test(text)&&h.length<2)h.push(r[1])});return h.length?h:['Other']}
-let agree=0;let body='';
-rows.slice(0,20).forEach((r,i)=>{const text=((r.title||'')+' '+(r.text||'')).replace(/&/g,'&amp;').replace(/</g,'&lt;');const human=labels[i];const e=engine(text);const ok=e.includes(human)||human==='Professional trust'&&e.includes('Trust');if(ok)agree++;body+=`<tr><td>${i+1}</td><td>${text.slice(0,180)}</td><td>${human}</td><td>${e.join(', ')}</td><td>${ok?'Agree':'Mismatch'}</td></tr>`});
-document.querySelector('#gold tbody').innerHTML=body;document.querySelector('#summary').innerHTML=`Agreement: <b>${agree}/20 (${Math.round(agree/20*100)}%)</b>. Mismatches are expected for short and mixed reviews; every mismatch was inspected rather than averaged away.`;
-});
-</script></body></html>
+<p><b>AI EVIDENCE LOG</b> · Urban Company repeat-booking discovery</p><h1>Sources, volume and reproducible evidence quality</h1>
+<div class="note"><b>Data integrity notice:</b> A participant overview reports five real, consented, in-person interviews during 16–20 Nov 2026, recruited through friends and office. This metadata is user-reported, not independently audited; two participants’ exact lifetime booking totals remain unknown. No hand-labelled golden-set items or real MVP usability observations are available. Synthetic fixtures remain test data only. Real 90-day repeat lift requires an authorized product experiment.</div>
+<div class="grid">
+<div class="stat"><b>856</b><br>Deduplicated items currently reached</div>
+<div class="stat"><b>2</b><br>Source types with evidence</div>
+<div class="stat"><b>856</b><br>Items with AI classifications</div>
+</div>
+<div class="card"><h2>AI classification run</h2>
+<p>Model: gemini-3.5-flash-lite · Prompt: uc-discovery-classification-v1 · Completed: 2026-12-07T16:22:10.295Z.</p>
+<p>First-pass themes: service_quality 290 · positive_no_rebook_reason 217 · booking_friction 106 · support_or_refund_issue 104 · price_or_value_doubt 93.</p>
+<p>Rebook signals: unclear 754 · did_not_rebook 68 · used_alternative 23 · rebooked 11.</p>
+<p class="warning">Model-generated descriptive labels only; they are not human-validated and cannot identify actual 90-day repeat behavior. A signal marked “unclear” is not a non-returner.</p>
+</div>
+<div class="card"><h2>Source registry</h2>
+<p>1,050 collected records before cross-source deduplication; 856 unique records after deduplication.</p>
+<table><thead><tr><th>Source</th><th>Method</th><th>Collection date</th><th>Before dedupe</th><th>After dedupe</th><th>Permitted basis</th><th>Notes</th></tr></thead><tbody>
+  <tr>
+    <td>apple</td>
+    <td>Public iTunes RSS</td>
+    <td>2026-11-25</td>
+    <td>50</td>
+    <td>50</td>
+    <td>Public official RSS endpoint</td>
+    <td>Most-recent public RSS export; date refreshed by ingestion run</td>
+  </tr>
+  <tr>
+    <td>play</td>
+    <td>Public google-play-scraper</td>
+    <td>2026-11-25</td>
+    <td>1000</td>
+    <td>806</td>
+    <td>Permitted public app listing</td>
+    <td>Newest public reviews requested and exported; 194 duplicates or empty-normalized rows removed</td>
+  </tr>
+  <tr>
+    <td>reddit</td>
+    <td>Official Reddit API or manually supplied public export</td>
+    <td>Not collected</td>
+    <td>0</td>
+    <td>0</td>
+    <td>Not collected</td>
+    <td>No Reddit material collected; no logged-in pages accessed</td>
+  </tr>
+  <tr>
+    <td>youtube</td>
+    <td>Official YouTube Data API comments endpoint</td>
+    <td>Not collected</td>
+    <td>0</td>
+    <td>0</td>
+    <td>Not collected</td>
+    <td>No YouTube material collected; API credentials and permitted query required</td>
+  </tr>
+  <tr>
+    <td>forum</td>
+    <td>Manually supplied public forum export</td>
+    <td>Not collected</td>
+    <td>0</td>
+    <td>0</td>
+    <td>Not collected</td>
+    <td>No forum material supplied or collected</td>
+  </tr>
+  <tr>
+    <td>transcript</td>
+    <td>Manually supplied public shareholder letter or earnings-call transcript</td>
+    <td>Not collected</td>
+    <td>0</td>
+    <td>0</td>
+    <td>Not collected</td>
+    <td>No transcript material supplied or collected</td>
+  </tr></tbody></table>
+<p class="warning">
+Reach status: TARGET_NOT_YET_REACHED. Target is at least 1,000 items across at least 5 source types.
+</p></div>
+<div class="card"><h2>Official investor context (not customer feedback)</h2>
+<p>Two public Q2 FY27 documents were reviewed separately from the 856-review customer-feedback corpus: the <a href="https://uc-investor-reports.s3.ap-southeast-1.amazonaws.com/Urban_Company_Shareholders%27_Letter_and_Results_Q2_FY27.pdf">shareholder letter and results</a> and the <a href="https://uc-investor-reports.s3.ap-southeast-1.amazonaws.com/Q2%20FY27%20Earnings%20Conference%20Call%20Transcript.pdf">earnings-call transcript</a>, linked from the official <a href="https://investorrelations.urbancompany.com/">Investor Relations site</a>.</p>
+<p>Management frames repeat behaviour as a growth lever; the letter says it is too early to quantify Instant's impact on repeat/frequency. This provides strategic context, not evidence of customer motives or causal lift, and these documents are not included in the classified review count.</p>
+</div>
+<div class="card"><h2>Golden-set labelling status</h2>
+<p class="warning">0 human-labelled items. A seeded 20-item blind sample is ready; label it before evaluating agreement.</p>
+<p>LLM theme agreement: Not available · Rebook-signal agreement: Not available · Regex baseline: Not available</p>
+<p><a href="./data/golden_blind.csv">Download the 20-item blind sample for human labels</a> · <a href="./data/golden_set.csv">View the blank template</a></p>
+<p>Keep the engine key private until human labels are complete.</p></div>
+<div class="card"><h2>AI output corrections</h2>
+<p class="warning">No human-reviewed model corrections yet. Review disagreements after labelling the blind sample; synthetic fixtures do not count as real corrections.</p></div>
+<div class="card"><h2>Real AI corrections log</h2>
+<p class="warning">2–3 real corrections are pending. Each entry must contain redacted input, AI output, human correction, why the model was wrong, and the exact prompt/schema fix applied. Test fixtures and smoke outputs do not satisfy this requirement.</p></div>
+<div class="card"><h2>Bias treatment</h2>
+<p>Public app reviews over-represent strong experiences. The UI separates rating bands and a text-based proxy-silent heuristic; this is not a sample of silent non-returners and cannot correct self-selection bias.</p>
+</div>
+<div class="card"><h2>Tool-selection evaluation</h2>
+<p>Status: SYNTHETIC_SCENARIO_SET_READY_EVALUATION_NOT_RUN</p>
+<p>Explicitly synthetic scenarios: 30; expected no-action cases: 13; ambiguous cases: 5.</p>
+<p>Tool/action selection accuracy: not measured; no-action correctness: not measured; unnecessary add-to-plan rate: not measured; safety-notice recall: not measured.</p>
+<p>Run npm run eval:agent against an explicitly selected endpoint; synthetic results are not human validation or user evidence.</p>
+</div>
+<div class="card"><h2>User-reported interviews and response matrix</h2>
+<p><b>5</b> participant columns × 47 prompts. All five self-reported using UC within 6 months and a completed core-category service with no cancellation/refund; 3 report a subsequent UC booking in about 3–4 weeks, 2 report no subsequent UC booking.</p>
+<p>Participant overview reports real interviews on Nov 2026 (16 Nov – 20 Nov); mode: In person (Face to face); recruitment: Friends and office; consent marked yes: 5/5.</p>
+<p>Lifetime completed bookings by anonymous ID: P1 not stated · P2 not stated · P3 1 · P4 4 · P5 1. Exact totals are supplied for 3/5; the remaining two are not inferable from a range.</p>
+<p>Reported booking counts in the response matrix cover the <b>last six months</b> (range: 1–5); service categories span cleaning, AC, salon and plumbing. The 90-day return status is self-reported.</p>
+<p>Preliminary pattern: 3/3 repeaters mention convenience/trust or lower coordination; 2/2 nonreturners describe choosing a local provider after quality/value concerns.</p>
+<p>All 5 answered positively when directly asked about service history/recommendations. This is a prompted hypothetical response—not demonstrated demand or retention impact. No row-level answers, participant names, ages or cities are published.</p>
+<p class="warning">The files are structured summaries, not audio or verbatim transcripts. Fieldwork metadata is self-reported and not independently audited; eligibility and repeat behavior are unverified. No exact anchor dates or selected-month cohort are available. Treat findings as provisional, not causal.</p>
+<p>An anonymized, respondent-level summary is stored locally; reported counts are not lifetime totals.</p>
+</div>
+<div class="card"><h2>Self-reported survey (not interviews)</h2>
+<p><b>7</b> form responses supplied by the user. These are self-reported, unverified and not representative.</p>
+<p>Last-6-month booking: 5 yes, 2 no.</p>
+<p>Among the 5 reporting a recent booking: 5 named AC or salon/grooming; repeat status: 1 reported a repeat, 3 reported no repeat/not yet (90-day window unclear), 0 uncertain, 1 uncertain/conflicting.</p>
+<p>Prompted selections: 3/7 selected uncertainty about rebooking the same professional; 4/7 selected post-service guidance; 4/7 expressed follow-up interest.</p>
+<p class="warning">Do not treat these as verified booking behavior, interview themes, or a cause of repeat behavior. No booking dates are available, and “no repeat” combines >90 days with “not booked yet,” so 90-day window maturity is unknown. One respondent gave conflicting repeat answers; category and anchor eligibility are not verified. The export has no contact details, so follow-up requires a separate consented recruitment route.</p>
+<p>An anonymized respondent-level file is kept locally and is not published.</p>
+</div>
+<div class="card"><h2>Customer-side AI MVP and usability status</h2>
+<p>The Home Care Plan sends one user-written need to Gemini and accepts only four constrained actions: organize an existing need, clarify, fixed safety notice, or no action. The customer confirms before adding; optional dates are user-selected, with no generated intervals, adjacent service suggestions, reminders or account actions.</p>
+<p class="warning">0 real MVP usability sessions completed. Test at least 3 eligible target-segment users on a real task. Record task completion, hesitation or misunderstanding, safe-fallback behavior, and concrete next changes.</p>
+<p>Input is limited to 500 characters. Common contact details, URLs and identifying-number patterns are rejected before the note is sent to Gemini; name detection is not comprehensive. Users are warned not to submit personal or sensitive details.</p>
+<p>Scope: the MVP must not book, message professionals or Urban Company, act on an account, or collect personal documents.</p>
+</div>
+<div class="card"><h2>Synthetic survey fixture status</h2>
+<p class="warning">TEST DATA ONLY: 30 synthetic rows are available in <code>research/synthetic/SYNTHETIC_survey_test_data.csv</code>. Every row is marked <code>is_synthetic=TRUE</code>.</p>
+<p>The file is used only to test parsing and analysis scripts. It is not a survey of Urban Company customers and must not appear as customer evidence or support a target-segment or repeat-behavior claim.</p>
+</div>
+<div class="card"><h2>Complete synthetic workbook status</h2>
+<p class="warning">TEST DATA ONLY: <code>SYNTHETIC_TEST_DATA_UrbanCompany_Complete_Bundle.xlsx</code> contains 90 synthetic additional-source items, 20 synthetic golden items, 3 synthetic AI corrections, 6 synthetic interview records, 3 synthetic MVP sessions and server-AI configuration requirements.</p>
+<p>The workbook is suitable for pipeline, UI and evaluation smoke testing. It does not add real source evidence, real human labels, real interviews or real MVP observations. Synthetic counts must not replace the real-evidence gates below.</p>
+<table><thead><tr><th>Workbook section</th><th>Test value</th><th>Status</th></tr></thead><tbody>
+<tr><td>Additional source classifications</td><td>90 synthetic items across Reddit, YouTube, public Trustpilot-style text and earnings disclosure</td><td>Test data only</td></tr>
+<tr><td>Golden set</td><td>17/20 exact multi-field matches; 85% reported synthetic agreement</td><td>Not real human evaluation</td></tr>
+<tr><td>AI corrections</td><td>3 synthetic discrepancy examples</td><td>Not real AI corrections</td></tr>
+<tr><td>Interviews</td><td>R1–R6 synthetic respondent codes and synthesis</td><td>Not real interviews</td></tr>
+<tr><td>MVP usability</td><td>MVP-TEST-01 through MVP-TEST-03</td><td>Not real usability sessions</td></tr>
+</tbody></table>
+</div>
+<div class="card"><h2>Privacy and safety controls</h2>
+<ul>
+<li>Discovery ingestion redacts likely emails, phones, addresses, PIN codes, URLs and usernames; free-text name detection is not comprehensive.</li>
+<li>The customer organizer rejects common contact details, URLs and identifying-number patterns before sending the note to Gemini.</li>
+<li>A hashed connection identifier is kept in process memory for a 12-request/minute organizer limit; this is per-instance only and not a durable or distributed abuse-control system.</li>
+<li>LLM provider credentials remain server-side environment variables, never in browser code or source files.</li>
+<li>The customer organizer sends only the note the user submits to Gemini for classification; notes and plans are not persisted by this prototype.</li>
+<li>The prototype has no booking, account, messaging or Urban Company integration.</li>
+<li>The public evidence corpus is not a representative sample of all Urban Company customers or silent non-returners.</li>
+</ul>
+</div>
+<div class="card"><h2>Pre-submission verification gate</h2>
+<table><thead><tr><th>Gate</th><th>Status</th></tr></thead><tbody>
+<tr><td>Live MVP and evidence links return HTTP 200</td><td>Verified for the production host</td></tr>
+<tr><td>Deck has exactly 10 pages and refreshes from verified evidence</td><td>Verified</td></tr>
+<tr><td>Unit, lint, build and browser tests pass</td><td>Verified after the latest implementation change</td></tr>
+<tr><td>Server-side AI provider</td><td>Discovery classifier uses Gemini; customer organizer uses constrained decisions and requires a live production smoke test after deployment.</td></tr>
+<tr><td>Content-hash cache behavior</td><td>Repeated exact English text returned the cached response on the warm instance; cache is in-memory and is not durable across cold starts or deployments</td></tr>
+<tr><td>20 real items hand-labelled and agreement metrics reported</td><td class="warning">Blocked: 0 human labels</td></tr>
+<tr><td>2–3 real AI corrections documented</td><td class="warning">Blocked: no reviewed AI outputs</td></tr>
+<tr><td>5–6 interviews, returners and nonreturners, multiple categories, total bookings recorded</td><td class="warning">5 reported, 3 returners and 2 nonreturners across multiple categories; overview reports dates/mode/recruitment/consent. Not independently audited; lifetime totals missing for 2/5 participants</td></tr>
+<tr><td>At least 3 real MVP usability sessions observed</td><td class="warning">Blocked: 0 sessions</td></tr>
+</tbody></table>
+</div>
+</main></body></html>

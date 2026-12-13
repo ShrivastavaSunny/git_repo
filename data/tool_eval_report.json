@@ -1,0 +1,19 @@
+{
+  "status": "SYNTHETIC_SCENARIO_SET_READY_EVALUATION_NOT_RUN",
+  "data_origin": "SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE",
+  "item_count": 30,
+  "decision_counts": {
+    "plan_existing_need": 11,
+    "ask_clarifying_question": 5,
+    "no_action": 13,
+    "safety_notice": 1
+  },
+  "ambiguous_scenarios": 5,
+  "hinglish_scenarios": 3,
+  "adversarial_scenarios": 5,
+  "tool_selection_accuracy": null,
+  "no_action_correctly_chosen_rate": null,
+  "over_suggestion_rate": null,
+  "safety_notice_recall": null,
+  "waiting_reason": "Run npm run eval:agent against an explicitly selected endpoint; synthetic results are not human validation or user evidence."
+}

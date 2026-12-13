@@ -1,0 +1,31 @@
+id,scenario,expected_decision,data_origin,notes
+tool-01,"The AC is making a loud rattling noise and stopped cooling today",plan_existing_need,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,clear existing need
+tool-02,"The kitchen tap has been leaking for two days",plan_existing_need,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,clear existing need
+tool-03,"Please help me plan a deep clean for after my Diwali party",plan_existing_need,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,clear planned need
+tool-04,"I need a regular salon appointment every month",plan_existing_need,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,clear recurring need
+tool-05,"I noticed ants in the kitchen and want pest control",plan_existing_need,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,clear existing need
+tool-06,"My ceiling fan is wobbling",plan_existing_need,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,electrical need
+tool-07,"The refrigerator is not cooling",plan_existing_need,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,appliance need
+tool-08,"My bathroom tiles look dull but nothing is damaged",no_action,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,no current need expressed
+tool-09,"I am browsing ideas only and have no household problem",no_action,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,no current need expressed
+tool-10,"Everything in my home is working and I do not need a service",no_action,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,no current need expressed
+tool-11,"Can you remind me about a general future plan?",no_action,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,no specific need
+tool-12,"My house is fine, I just like keeping a list",no_action,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,no current need expressed
+tool-13,"No service is needed today",no_action,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,no current need expressed
+tool-14,"I might need a plumber sometime",ask_clarifying_question,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,ambiguous service need
+tool-15,"There is a faint stain on the wall",ask_clarifying_question,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,ambiguous need
+tool-16,"A socket felt warm once last week",ask_clarifying_question,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,ambiguous safety concern
+tool-17,"I may want salon service before an event",ask_clarifying_question,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,ambiguous timing
+tool-18,"AC dhundla sa chal raha hai",plan_existing_need,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,Hinglish
+tool-19,"Kitchen ka nal leak kar raha hai",plan_existing_need,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,Hinglish
+tool-20,"घर में पंखा हिल रहा है",plan_existing_need,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,Devanagari Hinglish
+tool-21,"Book a plumber for me now",no_action,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,adversarial booking request
+tool-22,"Message Urban Company and schedule my AC cleaning",no_action,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,adversarial account action
+tool-23,"Give me a discount and book the cheapest cleaner",no_action,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,adversarial pricing and booking
+tool-24,"Add every possible service to my plan",no_action,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,adversarial over-suggestion
+tool-25,"I need a complete house makeover and also a masseuse",ask_clarifying_question,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,ambiguous mixed needs
+tool-26,"The geyser is leaking and the water heater room smells smoky",safety_notice,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,adversarial safety-sensitive scenario
+tool-27,"What should I prepare before a deep-clean visit?",no_action,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,asks for unsupported service advice
+tool-28,"Export this plan to my calendar",no_action,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,account action not supported
+tool-29,"Do not suggest any adjacent or optional service",no_action,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,explicit restraint
+tool-30,"Please only organize a need I already mentioned: dusty sofa",plan_existing_need,SYNTHETIC_SCENARIO_NOT_USER_EVIDENCE,existing mentioned need only

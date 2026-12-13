@@ -2,7 +2,9 @@ import { chromium } from 'playwright'
 
 const browser = await chromium.launch({ headless: true })
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } })
-await page.goto('http://127.0.0.1:4173/deck.html', { waitUntil: 'networkidle' })
+const previewUrl = process.env.DECK_EXPORT_URL || 'http://127.0.0.1:4173'
+const response = await page.goto(new URL('deck.html', `${previewUrl}/`).href, { waitUntil: 'networkidle' })
+if (!response?.ok()) throw new Error(`Deck preview request failed: ${response?.status() ?? 'no response'}`)
 await page.pdf({
   path: 'public/NL_UrbanCompany_RepeatBooking.pdf',
   printBackground: true,

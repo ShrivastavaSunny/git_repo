@@ -1,0 +1,7 @@
+source,url_or_query,date_collected,method,permitted_basis,count_collected,count_after_dedupe,notes
+apple,"https://itunes.apple.com/in/rss/customerreviews/id=1032480595/sortBy=mostRecent/json",2026-11-25,Public iTunes RSS,Public official RSS endpoint,50,50,Most-recent public RSS export; date refreshed by ingestion run
+play,com.urbanclap.urbanclap,2026-11-25,Public google-play-scraper,Permitted public app listing,1000,806,Newest public reviews requested and exported; 194 duplicates or empty-normalized rows removed
+reddit,Not collected,Not collected,Official Reddit API or manually supplied public export,Not collected,0,0,No Reddit material collected; no logged-in pages accessed
+youtube,Not collected,Not collected,Official YouTube Data API comments endpoint,Not collected,0,0,No YouTube material collected; API credentials and permitted query required
+forum,Not collected,Not collected,Manually supplied public forum export,Not collected,0,0,No forum material supplied or collected
+transcript,Not collected,Not collected,Manually supplied public shareholder letter or earnings-call transcript,Not collected,0,0,No transcript material supplied or collected

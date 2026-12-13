@@ -6,7 +6,7 @@ const reviews = await gplay.reviews({
   lang: 'en',
   country: 'in',
   sort: gplay.sort.NEWEST,
-  num: 150,
+  num: 1000,
   throttle: 10,
 })
 const rows = reviews.data.map((item) => ({

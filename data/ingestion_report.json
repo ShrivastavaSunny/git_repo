@@ -1,0 +1,15 @@
+{
+  "status": "INGESTION_COMPLETE",
+  "collected": 1050,
+  "deduplicated": 856,
+  "source_counts_before_dedupe": {
+    "apple": 50,
+    "play": 1000,
+    "manual": 0
+  },
+  "source_counts_after_dedupe": {
+    "apple": 50,
+    "play": 806,
+    "forum": 0
+  }
+}
